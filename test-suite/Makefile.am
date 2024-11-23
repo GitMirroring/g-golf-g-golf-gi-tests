@@ -23,6 +23,7 @@
 
 TESTS = \
 	tests/enum.scm			\
+	tests/genum.scm			\
 	tests/boxed.scm			\
 	tests/boxed-opaque.scm		\
 	tests/boolean.scm
