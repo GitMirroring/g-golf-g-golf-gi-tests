@@ -22,11 +22,13 @@
 
 
 TESTS = \
+	tests/boolean.scm		\
+	tests/int8.scm			\
 	tests/enum.scm			\
 	tests/genum.scm			\
 	tests/boxed.scm			\
-	tests/boxed-opaque.scm		\
-	tests/boolean.scm
+	tests/boxed-opaque.scm
+
 
 TEST_EXTENSIONS = .scm
 
