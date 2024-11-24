@@ -24,6 +24,7 @@
 TESTS = \
 	tests/boolean.scm		\
 	tests/int8.scm			\
+	tests/uint8.scm			\
 	tests/enum.scm			\
 	tests/genum.scm			\
 	tests/boxed.scm			\
