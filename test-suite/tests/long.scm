@@ -52,22 +52,32 @@
 
 #!
 (gi-import-constant (g-irepository-find-by-name "GLib" "MAXLONG"))
-$13 = 9223372036854775807
+$13 = platform dependent
 $14 = "MAXLONG"
 
 (gi-import-constant (g-irepository-find-by-name "GLib" "MINLONG"))
-$15 = -9223372036854775808
+$15 = platform dependent
 $16 = "MINLONG"
 !#
 
 
 (define %max-long
-  #;(gi-import-constant (g-irepository-find-by-name "GLib" "MAXLONG"))
-  9223372036854775807)
+  #;(gi-import-constant (g-irepository-find-by-name "GLib" "MAXSIZE"))
+  (case (sizeof ssize_t)
+    ((8)
+     9223372036854775807)
+    ((4)
+     2147483647)
+    (else (error "what machine is this?"))))
 
 (define %min-long
-  #;(gi-import-constant (g-irepository-find-by-name "GLib" "MINLONG"))
-  -9223372036854775808)
+  #;(gi-import-constant (g-irepository-find-by-name "GLib" "MINSSIZE"))
+  (case (sizeof ssize_t)
+    ((8)
+     -9223372036854775808)
+    ((4)
+     -2147483648)
+    (else (error "what machine is this?"))))
 
 
 (define-method (test-long-return-max (self <g-golf-gi-tests-long>))
