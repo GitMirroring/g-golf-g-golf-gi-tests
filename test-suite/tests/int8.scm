@@ -60,11 +60,13 @@ $15 = -128
 $16 = "MININT8"
 !#
 
+
 (define %max-int8
   (gi-import-constant (g-irepository-find-by-name "GLib" "MAXINT8")))
 
 (define %min-int8
   (gi-import-constant (g-irepository-find-by-name "GLib" "MININT8")))
+
 
 (define-method (test-int8-return-max (self <g-golf-gi-tests-int8>))
   (assert-numeric-= %max-int8

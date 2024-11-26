@@ -56,6 +56,7 @@ $13 = 255
 $14 = "MAXUINT8"
 !#
 
+
 (define %max-uint8
   (gi-import-constant (g-irepository-find-by-name "GLib" "MAXUINT8")))
 

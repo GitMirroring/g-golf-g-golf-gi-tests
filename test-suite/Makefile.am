@@ -25,10 +25,32 @@ TESTS = \
 	tests/boolean.scm		\
 	tests/int8.scm			\
 	tests/uint8.scm			\
+	tests/int16.scm			\
+	tests/uint16.scm		\
+	tests/int32.scm			\
+	tests/uint32.scm		\
+	tests/int64.scm			\
+	tests/uint64.scm		\
+	tests/short.scm			\
+	tests/ushort.scm		\
+	tests/int.scm			\
+	tests/uint.scm			\
+	tests/long.scm			\
+	tests/ulong.scm			\
+	tests/ssize.scm			\
+	tests/size.scm			\
+	tests/float.scm			\
+	tests/double.scm		\
 	tests/enum.scm			\
 	tests/genum.scm			\
 	tests/boxed.scm			\
 	tests/boxed-opaque.scm
+
+###
+### Skipped tests
+###
+
+## time_t, off_t, dev_t, gid_t, socklen_t, uid_t
 
 
 TEST_EXTENSIONS = .scm
