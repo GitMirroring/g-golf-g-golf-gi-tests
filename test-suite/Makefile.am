@@ -41,6 +41,7 @@ TESTS = \
 	tests/size.scm			\
 	tests/float.scm			\
 	tests/double.scm		\
+	tests/gtype.scm			\
 	tests/enum.scm			\
 	tests/genum.scm			\
 	tests/boxed.scm			\
