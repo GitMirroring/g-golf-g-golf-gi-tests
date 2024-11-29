@@ -42,6 +42,7 @@ TESTS = \
 	tests/float.scm			\
 	tests/double.scm		\
 	tests/gtype.scm			\
+	tests/utf8.scm			\
 	tests/enum.scm			\
 	tests/genum.scm			\
 	tests/boxed.scm			\
