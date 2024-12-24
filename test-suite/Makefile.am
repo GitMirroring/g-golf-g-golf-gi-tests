@@ -22,31 +22,33 @@
 
 
 TESTS = \
-	tests/boolean.scm		\
-	tests/int8.scm			\
-	tests/uint8.scm			\
-	tests/int16.scm			\
-	tests/uint16.scm		\
-	tests/int32.scm			\
-	tests/uint32.scm		\
-	tests/int64.scm			\
-	tests/uint64.scm		\
-	tests/short.scm			\
-	tests/ushort.scm		\
-	tests/int.scm			\
-	tests/uint.scm			\
-	tests/long.scm			\
-	tests/ulong.scm			\
-	tests/ssize.scm			\
-	tests/size.scm			\
-	tests/float.scm			\
-	tests/double.scm		\
-	tests/gtype.scm			\
-	tests/utf8.scm			\
-	tests/enum.scm			\
-	tests/genum.scm			\
-	tests/boxed.scm			\
-	tests/boxed-opaque.scm
+	tests/boolean.test		\
+	tests/int8.test			\
+	tests/uint8.test		\
+	tests/int16.test		\
+	tests/uint16.test		\
+	tests/int32.test		\
+	tests/uint32.test		\
+	tests/int64.test		\
+	tests/uint64.test		\
+	tests/short.test		\
+	tests/ushort.test		\
+	tests/int.test			\
+	tests/uint.test			\
+	tests/long.test			\
+	tests/ulong.test		\
+	tests/ssize.test		\
+	tests/size.test			\
+	tests/float.test		\
+	tests/double.test		\
+	tests/gtype.test		\
+	tests/utf8.test			\
+	tests/array.test		\
+	tests/enum.test			\
+	tests/genum.test		\
+	tests/boxed.test		\
+	tests/boxed-opaque.test
+
 
 ###
 ### Skipped tests
@@ -55,7 +57,7 @@ TESTS = \
 ## time_t, off_t, dev_t, gid_t, socklen_t, uid_t
 
 
-TEST_EXTENSIONS = .scm
+TEST_EXTENSIONS = .test
 
 TESTS_ENVIRONMENT = \
 	$(GUILE) -L $(abs_top_builddir)/test-suite	\
