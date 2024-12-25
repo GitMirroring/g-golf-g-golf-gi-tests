@@ -1,0 +1,23 @@
+#!/bin/bash
+
+# Example invocations:
+# ./gi-check
+# ./gi-check array.test
+
+# set -e
+
+abs_top_srcdir="@abs_top_srcdir@"
+abs_top_builddir="@abs_top_builddir@"
+
+export TEST_SUITE_DIR="${abs_top_srcdir}/test-suite"
+export GUILE_LOAD_PATH="$TEST_SUITE_DIR"
+
+
+guile \
+    --debug \
+    -L "$TEST_SUITE_DIR" \
+    --no-auto-compile -e main -s "$TEST_SUITE_DIR/gi-check" \
+    --test-suite "$TEST_SUITE_DIR/tests" \
+    "$@"
+
+# --log-file gi-check.log "$@"

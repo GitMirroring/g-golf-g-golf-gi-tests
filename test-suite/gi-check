@@ -1,0 +1,93 @@
+#! /bin/sh
+# -*- mode: scheme; coding: utf-8 -*-
+exec guile -e main -s "$0" "$@"
+!#
+
+
+;; -*- mode: scheme; coding: utf-8 -*-
+
+;;;;
+;;;; Copyright (C) 2024
+;;;; Free Software Foundation, Inc.
+
+;;;; This file is part of GNU G-Golf
+
+;;;; GNU G-Golf is free software; you can redistribute it and/or modify
+;;;; it under the terms of the GNU Lesser General Public License as
+;;;; published by the Free Software Foundation; either version 3 of the
+;;;; License, or (at your option) any later version.
+
+;;;; GNU G-Golf is distributed in the hope that it will be useful, but
+;;;; WITHOUT ANY WARRANTY; without even the implied warranty of
+;;;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+;;;; Lesser General Public License for more details.
+
+;;;; You should have received a copy of the GNU Lesser General Public
+;;;; License along with GNU G-Golf.  If not, see
+;;;; <https://www.gnu.org/licenses/lgpl.html>.
+;;;;
+
+;;; Commentary:
+
+;;; Code:
+
+
+(define (main . args)
+  (let ((module (resolve-module '(test-suite gi-check))))
+    (apply (module-ref module 'main) args)))
+
+
+(define-module (test-suite gi-check)
+  #:use-module (ice-9 getopt-long)
+  #:use-module (ice-9 receive)
+  #:use-module (ice-9 match)
+  #:use-module (oop goops)
+  #:use-module (unit-test)
+  #:use-module (g-golf)
+  #:use-module (grip file)
+
+  :declarative? #f
+
+  #:duplicates (merge-generics
+		replace
+		warn-override-core
+		warn
+		last)
+
+  #:export (main))
+
+
+(define (default-test-suite)
+  (let ((argv0 (car (program-arguments))))
+    (if (string=? (basename argv0) "gi-check")
+        (dirname argv0)
+        (error "Cannot find default test suite."))))
+
+(define %synopsis
+  '((test-suite (single-char #\t) (value #t))
+    #;(log-file (single-char #\l) (value #t))))
+
+
+(define (main args)
+  (let* ((options (getopt-long args %synopsis))
+         (test-suite (or (option-ref options 'test-suite #f)
+                         (getenv "TEST_SUITE_DIR")
+	                 (default-test-suite)))
+         #;(log-file (or (option-ref options 'log-file #f) "gi-check.log"))
+         (requested-tests (option-ref options '() '()))
+         (test-files (if (null? requested-tests)
+                         (cdar (get-filenames test-suite
+                                              #:like "*.test" #:dir-assoc #t))
+                         requested-tests))
+         #;(log-port (open-output-file log-file)))
+
+    #;(set-port-encoding! log-port "UTF-8")
+    (run-tests test-files test-suite)))
+
+(define (run-tests files in)
+  (chdir in)
+  (for-each (lambda (file)
+              (system (string-append "guile -L ."
+                                     " --no-auto-compile "
+                                     file)))
+      files))

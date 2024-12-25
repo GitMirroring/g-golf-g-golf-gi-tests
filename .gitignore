@@ -5,6 +5,7 @@ build-aux
 config.log
 config.status
 configure
+/gi-check
 pre-inst-env
 Makefile
 Makefile.in

@@ -84,14 +84,11 @@ PKG_CHECK_MODULES(FFI, libffi >= 3.3.0)
 PKG_CHECK_MODULES(G_GOLF, g-golf-1.0 >= 0.8.0-rc9)
 
 
-dnl AC_CONFIG_FILES(
-dnl   [pre-inst-env],
-dnl   [chmod +x pre-inst-env])
-
 AC_CONFIG_FILES([
+  gi-check
   Makefile
-  test-suite/Makefile
-])
+  test-suite/Makefile],
+  [chmod +x gi-check])
 
 AC_OUTPUT
 
