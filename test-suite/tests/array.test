@@ -1,0 +1,350 @@
+;; -*- mode: scheme; coding: utf-8 -*-
+
+;;;;
+;;;; Copyright (C) 2024
+;;;; Free Software Foundation, Inc.
+
+;;;; This file is part of GNU G-Golf
+
+;;;; GNU G-Golf is free software; you can redistribute it and/or modify
+;;;; it under the terms of the GNU Lesser General Public License as
+;;;; published by the Free Software Foundation; either version 3 of the
+;;;; License, or (at your option) any later version.
+
+;;;; GNU G-Golf is distributed in the hope that it will be useful, but
+;;;; WITHOUT ANY WARRANTY; without even the implied warranty of
+;;;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+;;;; Lesser General Public License for more details.
+
+;;;; You should have received a copy of the GNU Lesser General Public
+;;;; License along with GNU G-Golf.  If not, see
+;;;; <https://www.gnu.org/licenses/lgpl.html>.
+;;;;
+
+;;; Commentary:
+
+;;; Code:
+
+
+(define-module (tests array)
+  #:use-module (ice-9 receive)
+  #:use-module (ice-9 match)
+  #:use-module (oop goops)
+  #:use-module (unit-test)
+  #:use-module (g-golf)
+
+  #:duplicates (merge-generics
+		replace
+		warn-override-core
+		warn
+		last))
+
+
+(eval-when (expand load eval)
+  (gi-import "GIMarshallingTests"))
+
+
+(define-class <g-golf-gi-tests-array> (<test-case>))
+
+
+;;;
+;;; array
+;;;
+
+(define-method (test-array-fixed-int-return (self <g-golf-gi-tests-array>))
+  (match (assert (gi-marshalling-tests-array-fixed-int-return))
+    ((a b c d)
+     (assert-equal a -1)
+     (assert-equal b 0)
+     (assert-equal c 1)
+     (assert-equal d 2))))
+
+(define-method (test-array-fixed-short-return (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-fixed-short-return)))
+
+(define-method (test-array-fixed-int-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-fixed-int-in '(-1 0 1 2))))
+
+(define-method (test-array-fixed-caller-allocated-out (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-fixed-caller-allocated-out)))
+
+(define-method (test-array-fixed-short-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-fixed-short-in '(-1 0 1 2))))
+
+(define-method (test-array-fixed-out (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-fixed-out)))
+
+(define-method (test-array-fixed-out-uninitialized (self <g-golf-gi-tests-array>))
+  (receive (r-val out-arg)
+      (assert (gi-marshalling-tests-array-fixed-out-uninitialized))
+    (assert-false r-val)
+    (assert-false out-arg)))
+
+(define-method (test-array-fixed-out-struct (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-fixed-out-struct)))
+
+(define-method (test-array-fixed-out-struct-uninitialized (self <g-golf-gi-tests-array>))
+  (receive (r-val out-arg)
+      (assert (gi-marshalling-tests-array-fixed-out-struct-uninitialized))
+    (assert-false r-val)
+    (assert-false out-arg)))
+
+(define-method (test-array-fixed-caller-allocated-struct-out (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-fixed-caller-allocated-struct-out)))
+
+(define-method (test-array-fixed-inout (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-fixed-inout '(-1 0 1 2))))
+
+(define-method (test-array-return (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-return)))
+
+(define-method (test-array-return-etc (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-return-etc 5 6)))
+
+(define-method (test-array-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-in '(-1 0 1 2))))
+
+(define-method (test-array-in-len-before (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-in-len-before '(-1 0 1 2))))
+
+(define-method (test-array-in-len-zero-terminated (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-in-len-zero-terminated '(-1 0 1 2))))
+
+(define-method (test-array-string-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-string-in '("foo" "bar"))))
+
+(define-method (test-array-uint8-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-uint8-in "abcd")))
+
+(define-method (test-array-int64-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-int64-in '(-1 0 1 2))))
+
+(define %max-uint64
+  (gi-import-constant (g-irepository-find-by-name "GLib" "MAXUINT64")))
+
+(define-method (test-array-uint64-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-uint64-in `(,%max-uint64 0 1 2))))
+
+
+;; UCS-4 - Universal Character Set coded in 4 octets
+(define %const-ucs4
+  (list #x63 #x6f #x6e #x73 #x74 #x20 #x2665 #x20 #x75 #x74 #x66 #x38))
+
+(define-method (test-array-unichar-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-unichar-in %const-ucs4)))
+
+(define-method (test-array-bool-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-bool-in '(#t #f #t #t))))
+
+(define %struct-in-1 '(1 "foo" ("bar" "baz")))
+(define %struct-in-2 '(2 "foo" ("bar" "baz")))
+(define %struct-in-3 '(3 "foo" ("bar" "baz")))
+(define %structs (list %struct-in-1 %struct-in-2 %struct-in-3))
+
+(define-method (test-array-struct-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-struct-in %structs)))
+
+
+;; the followig test fails because i don't know that i have to build an
+;; array of 3 contiguous GIMarshallingTestsBoxedStruct, as opposed to
+;; the above, an array of 3 pointers to GIMarshallingTestsBoxedStruct.
+
+#;(define-method (test-array-struct-value-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-struct-value-in %structs)))
+
+(define %s-struct-1 '(1 5))
+(define %s-struct-2 '(2 6))
+(define %s-struct-3 '(3 7))
+(define %s-structs (list %s-struct-1 %s-struct-2 %s-struct-3))
+
+
+;; the followig test fails because i don't know that i have to build an
+;; array of 3 contiguous GIMarshallingTestsSimpleStruct, as opposed to
+;; the above, an array of 3 pointers to GIMarshallingTestsSimpleStruct.
+
+#;(define-method (test-array-simple-struct-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-simple-struct-in %s-structs)))
+
+
+;; skipping gi-marshalling-tests-multi-array-key-value-in, because
+;; GValue(s) are normally hidden to users in g-golf.
+
+
+;; skipping the following test, as generally GValue(s) are hidden to
+;; g-golf users (overridden), and in this particular test, the values
+;; argument array-type-desc does not inform that those g-values are
+;; int.
+
+#;(define-method (test-multi-array-key-value-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-multi-array-key-value-in '("one" "teo" "three")
+                                                         '(1 2 3))))
+
+(define-method (test-array-struct-take-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-struct-take-in %structs)))
+
+(define-method (test-array-enum-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-enum-in '(value1 value2 value3))))
+
+(define-method (test-array-flags-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-flags-in '((value1) (value2) (value3)))))
+
+(define-method (test-array-in-guint64-len (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-in-guint64-len '(-1 0 1 2))))
+
+(define-method (test-array-in-guint8-len (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-in-guint8-len '(-1 0 1 2))))
+
+(define-method (test-array-out (self <g-golf-gi-tests-array>))
+  (receive (result array-length)
+      (assert (gi-marshalling-tests-array-out))
+    (match result
+      ((a b c d)
+       (assert-equal a -1)
+       (assert-equal b 0)
+       (assert-equal c 1)
+       (assert-equal d 2)))
+    (assert-equal array-length 4)))
+
+(define-method (test-array-out-uninitialized (self <g-golf-gi-tests-array>))
+  (receive (result array array-length)
+      (assert (gi-marshalling-tests-array-out-uninitialized))
+    (assert-false result)
+    (assert-false array)
+    (assert-equal array-length 0)))
+
+(define-method (test-array-out-etc (self <g-golf-gi-tests-array>))
+  (receive (array array-length first-last-sum)
+      (assert (gi-marshalling-tests-array-out-etc 5 7))
+    (match array
+      ((a b c d)
+       (assert-equal a 5)
+       (assert-equal b 0)
+       (assert-equal c 1)
+       (assert-equal d 7)))
+    (assert-equal array-length 4)
+    (assert-equal first-last-sum 12)))
+
+(define-method (test-array-bool-out (self <g-golf-gi-tests-array>))
+  (receive (array array-length)
+      (assert (gi-marshalling-tests-array-bool-out))
+    (match array
+      ((a b c d)
+       (assert-true a)
+       (assert-false b)
+       (assert-true c)
+       (assert-true d)))
+    (assert-equal array-length 4)))
+
+(define-method (test-array-bool-out (self <g-golf-gi-tests-array>))
+  (receive (array array-length)
+      (assert (gi-marshalling-tests-array-bool-out))
+    (match array
+      ((a b c d)
+       (assert-true a)
+       (assert-false b)
+       (assert-true c)
+       (assert-true d)))
+    (assert-equal array-length 4)))
+
+(define-method (test-array-unichar-out (self <g-golf-gi-tests-array>))
+  (receive (array array-length)
+      (assert (gi-marshalling-tests-array-unichar-out))
+    (assert-equal array %const-ucs4)
+    (assert-equal array-length 12)))
+
+(define-method (test-array-inout (self <g-golf-gi-tests-array>))
+  (receive (array array-length)
+      (assert (gi-marshalling-tests-array-inout '(-1 0 1 2)))
+    (match array
+      ((a b c d e)
+       (assert-equal a -2)
+       (assert-equal b -1)
+       (assert-equal c 0)
+       (assert-equal d 1)
+       (assert-equal 2 2)))
+    (assert-equal array-length 5)))
+
+(define-method (test-array-inout-etc (self <g-golf-gi-tests-array>))
+  (receive (array array-length first-last-sum)
+      (assert (gi-marshalling-tests-array-inout-etc 5 '(-1 0 1 2) 7))
+    (match array
+      ((a b c d e)
+       (assert-equal a 5)
+       (assert-equal b -1)
+       (assert-equal c 0)
+       (assert-equal d 1)
+       (assert-equal e 7)))
+    (assert-equal array-length 5)
+    (assert-equal first-last-sum 12)))
+
+(define-method (test-array-in-nonzero-nonlen (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-in-nonzero-nonlen 0 "abcd")))
+
+(define-method (test-array-zero-terminated-return (self <g-golf-gi-tests-array>))
+  (receive (array)
+      (assert (gi-marshalling-tests-array-zero-terminated-return))
+    (match array
+      ((a b c)
+       (assert-equal a "0")
+       (assert-equal b "1")
+       (assert-equal c "2")))))
+
+(define-method (test-array-zero-terminated-return-null (self <g-golf-gi-tests-array>))
+  (assert-false (gi-marshalling-tests-array-zero-terminated-return-null)))
+
+(define-method (test-array-zero-terminated-return-struct (self <g-golf-gi-tests-array>))
+  (receive (result)
+      (assert (gi-marshalling-tests-array-zero-terminated-return-struct))
+    (match result
+      ;; ((42 #f ()) (43 #f ()) (44 #f ()))
+      ((a b c)
+       (assert-equal (car a) 42)
+       (assert-equal (car b) 43)
+       (assert-equal (car c) 44)))))
+
+
+;; skipping
+;; gi_marshalling_tests_array_zero_terminated_return_unichar
+;; currently, g-golf doesn't implement zero terminated array for any
+;; other type then pointers - needs to be fixed.
+
+
+(define-method (test-array-zero-terminated-in (self <g-golf-gi-tests-array>))
+  (assert (gi-marshalling-tests-array-zero-terminated-in '("0" "1" "2"))))
+
+(define-method (test-array-zero-terminated-out (self <g-golf-gi-tests-array>))
+  (receive (array)
+      (assert (gi-marshalling-tests-array-zero-terminated-out))
+    (match array
+      ((a b c)
+       (assert-equal a "0")
+       (assert-equal b "1")
+       (assert-equal c "2")))))
+
+(define-method (test-array-zero-terminated-out-uninitialized (self <g-golf-gi-tests-array>))
+  (receive (result out-arg)
+      (assert (gi-marshalling-tests-array-zero-terminated-out-uninitialized))
+    (assert-false result)
+    (assert-false out-arg)))
+
+(define-method (test-array-zero-terminated-inout (self <g-golf-gi-tests-array>))
+  (receive (out-arg)
+      (assert (gi-marshalling-tests-array-zero-terminated-inout '("0" "1" "2")))
+    (match out-arg
+      ((a b c d)
+       (assert-equal a "-1")
+       (assert-equal b "0")
+       (assert-equal c "1")
+       (assert-equal d "2")))))
+
+;; skipping gvariant tests for now
+;; gi_marshalling_tests_array_gvariant_none_in
+;; gi_marshalling_tests_array_gvariant_container_in
+;; gi_marshalling_tests_array_gvariant_full_in
+
+;; skipping garray tests
+;; skipping gptrarray tests
+;; skipping gbyterarray tests
+;; skipping gbytes tests
+
+(exit-with-summary (run-all-defined-test-cases))
