@@ -144,12 +144,7 @@
 (define-method (test-array-struct-in (self <g-golf-gi-tests-array>))
   (assert (gi-marshalling-tests-array-struct-in %structs)))
 
-
-;; the followig test fails because i don't know that i have to build an
-;; array of 3 contiguous GIMarshallingTestsBoxedStruct, as opposed to
-;; the above, an array of 3 pointers to GIMarshallingTestsBoxedStruct.
-
-#;(define-method (test-array-struct-value-in (self <g-golf-gi-tests-array>))
+(define-method (test-array-struct-value-in (self <g-golf-gi-tests-array>))
   (assert (gi-marshalling-tests-array-struct-value-in %structs)))
 
 (define %s-struct-1 '(1 5))
@@ -157,23 +152,11 @@
 (define %s-struct-3 '(3 7))
 (define %s-structs (list %s-struct-1 %s-struct-2 %s-struct-3))
 
-
-;; the followig test fails because i don't know that i have to build an
-;; array of 3 contiguous GIMarshallingTestsSimpleStruct, as opposed to
-;; the above, an array of 3 pointers to GIMarshallingTestsSimpleStruct.
-
-#;(define-method (test-array-simple-struct-in (self <g-golf-gi-tests-array>))
+(define-method (test-array-simple-struct-in (self <g-golf-gi-tests-array>))
   (assert (gi-marshalling-tests-array-simple-struct-in %s-structs)))
 
 
-;; skipping gi-marshalling-tests-multi-array-key-value-in, because
-;; GValue(s) are normally hidden to users in g-golf.
-
-
-;; skipping the following test, as generally GValue(s) are hidden to
-;; g-golf users (overridden), and in this particular test, the values
-;; argument array-type-desc does not inform that those g-values are
-;; int.
+;; skipping GValue test(s)
 
 #;(define-method (test-multi-array-key-value-in (self <g-golf-gi-tests-array>))
   (assert (gi-marshalling-tests-multi-array-key-value-in '("one" "teo" "three")
