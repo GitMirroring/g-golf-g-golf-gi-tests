@@ -45,6 +45,7 @@ TESTS = \
 	tests/utf8.test			\
 	tests/array.test		\
 	tests/gstrv.test		\
+	tests/glist.test		\
 	tests/enum.test			\
 	tests/genum.test		\
 	tests/boxed.test		\
