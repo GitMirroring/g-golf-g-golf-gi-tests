@@ -46,6 +46,7 @@ TESTS = \
 	tests/array.test		\
 	tests/gstrv.test		\
 	tests/glist.test		\
+	tests/gslist.test		\
 	tests/enum.test			\
 	tests/genum.test		\
 	tests/boxed.test		\
