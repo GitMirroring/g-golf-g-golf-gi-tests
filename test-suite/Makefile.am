@@ -47,6 +47,7 @@ TESTS = \
 	tests/gstrv.test		\
 	tests/glist.test		\
 	tests/gslist.test		\
+	tests/gclosure.test		\
 	tests/enum.test			\
 	tests/genum.test		\
 	tests/boxed.test		\
@@ -58,6 +59,11 @@ TESTS = \
 ###
 
 ## time_t, off_t, dev_t, gid_t, socklen_t, uid_t
+## gi_marshalling_tests_array_gvalue*
+## gi_marshalling_tests_array_gvariant*
+## gi_marshalling_tests_ghashtable_*
+## gi_marshalling_tests_gvalue_*
+## gi_marshalling_tests_return_gvalue_*
 
 
 TEST_EXTENSIONS = .test
