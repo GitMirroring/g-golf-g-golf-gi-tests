@@ -1,0 +1,80 @@
+;; -*- mode: scheme; coding: utf-8 -*-
+
+;;;;
+;;;; Copyright (C) 2025
+;;;; Free Software Foundation, Inc.
+
+;;;; This file is part of GNU G-Golf
+
+;;;; GNU G-Golf is free software; you can redistribute it and/or modify
+;;;; it under the terms of the GNU Lesser General Public License as
+;;;; published by the Free Software Foundation; either version 3 of the
+;;;; License, or (at your option) any later version.
+
+;;;; GNU G-Golf is distributed in the hope that it will be useful, but
+;;;; WITHOUT ANY WARRANTY; without even the implied warranty of
+;;;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+;;;; Lesser General Public License for more details.
+
+;;;; You should have received a copy of the GNU Lesser General Public
+;;;; License along with GNU G-Golf.  If not, see
+;;;; <https://www.gnu.org/licenses/lgpl.html>.
+;;;;
+
+;;; Commentary:
+
+;;; Code:
+
+
+(define-module (tests flags)
+  #:use-module (ice-9 receive)
+  #:use-module (oop goops)
+  #:use-module (unit-test)
+  #:use-module (g-golf)
+
+  #:duplicates (merge-generics
+		replace
+		warn-override-core
+		warn
+		last))
+
+
+(eval-when (expand load eval)
+  (gi-import "GIMarshallingTests"))
+
+
+(define-class <g-golf-gi-tests-flags> (<test-case>))
+
+
+;;;
+;;; flags
+;;;
+
+(define-method (test-flags-returnv (self <g-golf-gi-tests-flags>))
+  (assert-equal (gi-marshalling-tests-flags-returnv)
+                '(value2)))
+
+(define-method (test-flags-in (self <g-golf-gi-tests-flags>))
+  (assert (gi-marshalling-tests-flags-in '(value2))))
+
+(define-method (test-flags-in-zero (self <g-golf-gi-tests-flags>))
+  (assert (gi-marshalling-tests-flags-in-zero '())))
+
+(define-method (test-flags-out (self <g-golf-gi-tests-flags>))
+  (assert-equal (gi-marshalling-tests-flags-out)
+                '(value2)))
+
+(define-method (test-flags-out-uninitialized (self <g-golf-gi-tests-flags>))
+  (receive (r-val o-arg)
+      (assert (gi-marshalling-tests-flags-out-uninitialized))
+    (assert-false r-val)
+    ;; C sets the arg-out value to 0, which is a valid empty flags value
+    (assert-false r-val)
+    (assert-equal o-arg '())))
+
+(define-method (test-flags-inout (self <g-golf-gi-tests-flags>))
+  (assert-equal (gi-marshalling-tests-flags-inout '(value2))
+                '(value1)))
+
+
+(exit-with-summary (run-all-defined-test-cases))

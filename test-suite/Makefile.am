@@ -49,8 +49,9 @@ TESTS = \
 	tests/gslist.test		\
 	tests/gclosure.test		\
 	tests/callback.test		\
-	tests/enum.test			\
 	tests/genum.test		\
+	tests/enum.test			\
+	tests/flags.test		\
 	tests/boxed.test		\
 	tests/boxed-opaque.test
 
