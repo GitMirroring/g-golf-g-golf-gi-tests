@@ -1,0 +1,85 @@
+;; -*- mode: scheme; coding: utf-8 -*-
+
+;;;;
+;;;; Copyright (C) 2025
+;;;; Free Software Foundation, Inc.
+
+;;;; This file is part of GNU G-Golf
+
+;;;; GNU G-Golf is free software; you can redistribute it and/or modify
+;;;; it under the terms of the GNU Lesser General Public License as
+;;;; published by the Free Software Foundation; either version 3 of the
+;;;; License, or (at your option) any later version.
+
+;;;; GNU G-Golf is distributed in the hope that it will be useful, but
+;;;; WITHOUT ANY WARRANTY; without even the implied warranty of
+;;;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+;;;; Lesser General Public License for more details.
+
+;;;; You should have received a copy of the GNU Lesser General Public
+;;;; License along with GNU G-Golf.  If not, see
+;;;; <https://www.gnu.org/licenses/lgpl.html>.
+;;;;
+
+;;; Commentary:
+
+;;; Code:
+
+
+(define-module (tests callback)
+  #:use-module (ice-9 receive)
+  #:use-module (ice-9 match)
+  #:use-module (oop goops)
+  #:use-module (unit-test)
+  #:use-module (g-golf)
+
+  #:duplicates (merge-generics
+		replace
+		warn-override-core
+		warn
+		last))
+
+
+(eval-when (expand load eval)
+  (gi-import "GIMarshallingTests"))
+
+
+(define-class <g-golf-gi-tests-callback> (<test-case>))
+
+
+;;;
+;;; callback
+;;;
+
+(define-method (test-callback-return-value-only (self <g-golf-gi-tests-callback>))
+  (let ((r-val (assert (gi-marshalling-tests-callback-return-value-only (lambda () 42)))))
+    (assert-true (= r-val 42))))
+
+(define-method (test-callback-one-out-parameter (self <g-golf-gi-tests-callback>))
+  (receive (out-arg)
+      (assert (gi-marshalling-tests-callback-one-out-parameter (lambda () 37.0)))
+    (assert-numeric-= out-arg 37.0 0.001)))
+
+(define-method (test-callback-multiple-out-parameters (self <g-golf-gi-tests-callback>))
+  (receive (o-arg1 o-arg2)
+      (assert (gi-marshalling-tests-callback-multiple-out-parameters (lambda () (values 1.2 2.4))))
+    (assert-numeric-= o-arg1 1.2 0.001)
+    (assert-numeric-= o-arg2 2.4 0.001)))
+
+(define-method (test-callback-return-value-and-one-out-parameter (self <g-golf-gi-tests-callback>))
+  (receive (r-val o-arg)
+      (assert (gi-marshalling-tests-callback-return-value-and-one-out-parameter
+               (lambda () (values 37 42))))
+    (assert-true (= r-val 37))
+    (assert-true (= o-arg 42))))
+
+(define-method (test-callback-return-value-and-multiple-out-parameters (self <g-golf-gi-tests-callback>))
+  (receive (r-val o-arg1 o-arg2)
+      (assert (gi-marshalling-tests-callback-return-value-and-multiple-out-parameters
+               (lambda () (values 19 37 42))))
+    (assert-true (= r-val 19))
+    (assert-true (= o-arg1 37))
+    (assert-true (= o-arg2 42))))
+
+
+(exit-with-summary (run-all-defined-test-cases))

@@ -1,6 +1,6 @@
 
 ####
-#### Copyright (C) 2024
+#### Copyright (C) 2025
 #### Free Software Foundation, Inc.
 
 #### This file is part of GNU G-Golf
@@ -48,6 +48,7 @@ TESTS = \
 	tests/glist.test		\
 	tests/gslist.test		\
 	tests/gclosure.test		\
+	tests/callback.test		\
 	tests/enum.test			\
 	tests/genum.test		\
 	tests/boxed.test		\
