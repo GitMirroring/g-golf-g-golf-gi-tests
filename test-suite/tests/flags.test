@@ -67,13 +67,37 @@
 (define-method (test-flags-out-uninitialized (self <g-golf-gi-tests-flags>))
   (receive (r-val o-arg)
       (assert (gi-marshalling-tests-flags-out-uninitialized))
-    (assert-false r-val)
     ;; C sets the arg-out value to 0, which is a valid empty flags value
     (assert-false r-val)
     (assert-equal o-arg '())))
 
 (define-method (test-flags-inout (self <g-golf-gi-tests-flags>))
   (assert-equal (gi-marshalling-tests-flags-inout '(value2))
+                '(value1)))
+
+(define-method (test-no-type-flags-returnv (self <g-golf-gi-tests-flags>))
+  (assert-equal (gi-marshalling-tests-no-type-flags-returnv)
+                '(value2)))
+
+(define-method (test-no-type-flags-in (self <g-golf-gi-tests-flags>))
+  (assert (gi-marshalling-tests-no-type-flags-in '(value2))))
+
+(define-method (test-no-type-flags-in-zero (self <g-golf-gi-tests-flags>))
+  (assert (gi-marshalling-tests-no-type-flags-in-zero '())))
+
+(define-method (test-no-type-flags-out (self <g-golf-gi-tests-flags>))
+  (assert-equal (gi-marshalling-tests-no-type-flags-out)
+                '(value2)))
+
+(define-method (test-no-type-flags-out-uninitialized (self <g-golf-gi-tests-flags>))
+  (receive (r-val o-arg)
+      (assert (gi-marshalling-tests-no-type-flags-out-uninitialized))
+    ;; C sets the arg-out value to 0, which is a valid empty flags value
+    (assert-false r-val)
+    (assert-equal o-arg '())))
+
+(define-method (test-no-type-flags-inout (self <g-golf-gi-tests-flags>))
+  (assert-equal (gi-marshalling-tests-no-type-flags-inout '(value2))
                 '(value1)))
 
 
