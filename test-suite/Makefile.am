@@ -55,6 +55,7 @@ TESTS = \
 	tests/simple-struct.test	\
 	tests/pointer-struct.test	\
 	tests/boxed.test		\
+	tests/union.test		\
 	tests/boxed-opaque.test
 
 

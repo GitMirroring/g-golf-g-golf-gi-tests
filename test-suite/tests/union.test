@@ -1,0 +1,70 @@
+;; -*- mode: scheme; coding: utf-8 -*-
+
+;;;;
+;;;; Copyright (C) 2025
+;;;; Free Software Foundation, Inc.
+
+;;;; This file is part of GNU G-Golf
+
+;;;; GNU G-Golf is free software; you can redistribute it and/or modify
+;;;; it under the terms of the GNU Lesser General Public License as
+;;;; published by the Free Software Foundation; either version 3 of the
+;;;; License, or (at your option) any later version.
+
+;;;; GNU G-Golf is distributed in the hope that it will be useful, but
+;;;; WITHOUT ANY WARRANTY; without even the implied warranty of
+;;;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+;;;; Lesser General Public License for more details.
+
+;;;; You should have received a copy of the GNU Lesser General Public
+;;;; License along with GNU G-Golf.  If not, see
+;;;; <https://www.gnu.org/licenses/lgpl.html>.
+;;;;
+
+;;; Commentary:
+
+;;; Code:
+
+
+(define-module (tests union)
+  #:use-module (ice-9 receive)
+  #:use-module (oop goops)
+  #:use-module (unit-test)
+  #:use-module (g-golf)
+
+  #:duplicates (merge-generics
+		replace
+		warn-override-core
+		warn
+		last))
+
+
+(eval-when (expand load eval)
+  (gi-import "GIMarshallingTests"))
+
+
+(define-class <g-golf-gi-tests-union> (<test-case>))
+
+
+;;;
+;;; union
+;;;
+
+(define-method (test-union-returnv (self <g-golf-gi-tests-union>))
+  (let ((gi-union (gi-cache-ref 'boxed 'gi-marshalling-tests-union))
+        (u-ptr (assert (gi-marshalling-tests-union-returnv))))
+    (assert-equal (c-union-ref u-ptr
+                               (!size gi-union)
+                               int64)
+                  42)))
+
+(define-method (test-union-inv (self <g-golf-gi-tests-union>))
+  (let ((u-ptr (make-c-union `(,int64) int64 42)))
+    (assert (gi-marshalling-tests-union-inv u-ptr))))
+
+(define-method (test-union-method (self <g-golf-gi-tests-union>))
+  (let ((u-ptr (make-c-union `(,int64) int64 42)))
+    (assert (gi-marshalling-tests-union-method u-ptr))))
+
+
+(exit-with-summary (run-all-defined-test-cases))
