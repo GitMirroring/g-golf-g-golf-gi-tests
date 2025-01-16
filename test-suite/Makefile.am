@@ -1,6 +1,6 @@
 
 ####
-#### Copyright (C) 2025
+#### Copyright (C) 2024 - 2025
 #### Free Software Foundation, Inc.
 
 #### This file is part of GNU G-Golf
@@ -52,6 +52,7 @@ TESTS = \
 	tests/genum.test		\
 	tests/enum.test			\
 	tests/flags.test		\
+	tests/simple-struct.test	\
 	tests/boxed.test		\
 	tests/boxed-opaque.test
 
