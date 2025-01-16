@@ -53,6 +53,7 @@ TESTS = \
 	tests/enum.test			\
 	tests/flags.test		\
 	tests/simple-struct.test	\
+	tests/pointer-struct.test	\
 	tests/boxed.test		\
 	tests/boxed-opaque.test
 
