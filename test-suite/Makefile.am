@@ -55,8 +55,8 @@ TESTS = \
 	tests/simple-struct.test	\
 	tests/pointer-struct.test	\
 	tests/boxed.test		\
-	tests/union.test		\
-	tests/boxed-opaque.test
+	tests/boxed-opaque.test		\
+	tests/union.test
 
 
 ###
@@ -69,6 +69,9 @@ TESTS = \
 ## gi_marshalling_tests_ghashtable_*
 ## gi_marshalling_tests_gvalue_*
 ## gi_marshalling_tests_return_gvalue_*
+## gi_marshalling_tests_structured_union_*
+## gi_marshalling_tests_structured_object_*
+## gi_marshalling_tests_structured_interface_*
 
 
 TEST_EXTENSIONS = .test
