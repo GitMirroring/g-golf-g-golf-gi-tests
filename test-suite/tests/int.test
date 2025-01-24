@@ -100,9 +100,7 @@ $16 = "MININT"
   (receive (r-val out-arg)
       (assert (gi-marshalling-tests-int-out-uninitialized))
     (assert-false r-val)
-    (assert-numeric-= 0
-                      out-arg
-                      0)))
+    (assert-numeric-= out-arg 0 0)))
 
 (define-method (test-int-inout-max-min (self <g-golf-gi-tests-int>))
   (assert-numeric-= %min-int
@@ -113,6 +111,37 @@ $16 = "MININT"
   (assert-numeric-= %max-int
                     (gi-marshalling-tests-int-inout-min-max %min-int)
                     0))
+
+(define-method (test-int-out-out (self <g-golf-gi-tests-int>))
+  (receive (o-arg1 o-arg2)
+      (assert (gi-marshalling-tests-int-out-out))
+    (assert-numeric-= o-arg1 6 0)
+    (assert-numeric-= o-arg2 7 0)))
+
+(define-method (test-int-three-in-three-out (self <g-golf-gi-tests-int>))
+  (receive (o-arg1 o-arg2 o-arg3)
+      (assert (gi-marshalling-tests-int-three-in-three-out 1 2 3))
+    (assert-numeric-= o-arg1 1 0)
+    (assert-numeric-= o-arg2 2 0)
+    (assert-numeric-= o-arg3 3 0)))
+
+(define-method (test-int-return-out (self <g-golf-gi-tests-int>))
+  (receive (r-val o-arg1)
+      (assert (gi-marshalling-tests-int-return-out))
+    (assert-numeric-= r-val 6 0)
+    (assert-numeric-= o-arg1 7 0)))
+
+(define-method (test-int-two-in-utf8-two-in-with-allow-none1 (self <g-golf-gi-tests-int>))
+  (assert (gi-marshalling-tests-int-two-in-utf8-two-in-with-allow-none 1 2 #f #f)))
+
+(define-method (test-int-two-in-utf8-two-in-with-allow-none2 (self <g-golf-gi-tests-int>))
+  (assert (gi-marshalling-tests-int-two-in-utf8-two-in-with-allow-none 1 2 "3" "4")))
+
+(define-method (test-int-one-in-utf8-two-in-one-allows-none1 (self <g-golf-gi-tests-int>))
+  (assert (gi-marshalling-tests-int-one-in-utf8-two-in-one-allows-none 1 #f "3")))
+
+(define-method (test-int-one-in-utf8-two-in-one-allows-none2 (self <g-golf-gi-tests-int>))
+  (assert (gi-marshalling-tests-int-one-in-utf8-two-in-one-allows-none 1 "2" "3")))
 
 
 (exit-with-summary (run-all-defined-test-cases))
