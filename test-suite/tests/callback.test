@@ -81,5 +81,8 @@
     (assert-true (= o-arg1 37))
     (assert-true (= o-arg2 42))))
 
+(define-method (test-callback-owned-boxed (self <g-golf-gi-tests-callback>))
+  (assert (gi-marshalling-tests-callback-owned-boxed (lambda (box u-data) 'done) #f)))
+
 
 (exit-with-summary (run-all-defined-test-cases))
