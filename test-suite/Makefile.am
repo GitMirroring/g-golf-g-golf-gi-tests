@@ -76,6 +76,8 @@ TESTS = \
 ## gi_marshalling_tests_structured_interface_*
 ## gi_marshalling_tests_overrides_struct_*
 ## gi_marshalling_tests_overrides_object_*
+## gi_marshalling_tests_properties_object_*
+## gi_marshalling_tests_signals_object_*
 
 
 TEST_EXTENSIONS = .test
