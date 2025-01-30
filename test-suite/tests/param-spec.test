@@ -1,0 +1,72 @@
+;; -*- mode: scheme; coding: utf-8 -*-
+
+;;;;
+;;;; Copyright (C) 2025
+;;;; Free Software Foundation, Inc.
+
+;;;; This file is part of GNU G-Golf
+
+;;;; GNU G-Golf is free software; you can redistribute it and/or modify
+;;;; it under the terms of the GNU Lesser General Public License as
+;;;; published by the Free Software Foundation; either version 3 of the
+;;;; License, or (at your option) any later version.
+
+;;;; GNU G-Golf is distributed in the hope that it will be useful, but
+;;;; WITHOUT ANY WARRANTY; without even the implied warranty of
+;;;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+;;;; Lesser General Public License for more details.
+
+;;;; You should have received a copy of the GNU Lesser General Public
+;;;; License along with GNU G-Golf.  If not, see
+;;;; <https://www.gnu.org/licenses/lgpl.html>.
+;;;;
+
+;;; Commentary:
+
+;;; Code:
+
+
+(define-module (tests param-spec)
+  #:use-module (ice-9 receive)
+  #:use-module (oop goops)
+  #:use-module (unit-test)
+  #:use-module (g-golf)
+
+  #:duplicates (merge-generics
+		replace
+		warn-override-core
+		warn
+		last))
+
+
+(eval-when (expand load eval)
+  (gi-import "GIMarshallingTests"))
+
+
+(define-class <g-golf-gi-tests-param-spec> (<test-case>))
+
+
+;;;
+;;; param-spec
+;;;
+
+(define-method (test-param-spec-return (self <g-golf-gi-tests-param-spec>))
+  (let ((p-spec (assert (gi-marshalling-tests-param-spec-return))))
+    (assert (g-param-spec-show p-spec))))
+
+(define-method (test-param-spec-in-bool (self <g-golf-gi-tests-param-spec>))
+  (let ((p-spec (assert (g-param-construct-boolean 'mybool '()))))
+    (assert (g-param-spec-show p-spec))))
+
+(define-method (test-param-spec-out (self <g-golf-gi-tests-param-spec>))
+  (let ((p-spec (assert (gi-marshalling-tests-param-spec-out))))
+    (assert (g-param-spec-show p-spec))))
+
+(define-method (test-param-spec-out-unintialized (self <g-golf-gi-tests-param-spec>))
+  (receive (r-val o-arg)
+      (assert (gi-marshalling-tests-param-spec-out-uninitialized))
+    (assert-false r-val)
+    (assert-false o-arg)))
+
+
+(exit-with-summary (run-all-defined-test-cases))

@@ -56,7 +56,9 @@ TESTS = \
 	tests/pointer-struct.test	\
 	tests/boxed.test		\
 	tests/boxed-opaque.test		\
-	tests/union.test
+	tests/union.test		\
+	tests/gerror.test		\
+	tests/param-spec.test
 
 
 ###
@@ -72,6 +74,8 @@ TESTS = \
 ## gi_marshalling_tests_structured_union_*
 ## gi_marshalling_tests_structured_object_*
 ## gi_marshalling_tests_structured_interface_*
+## gi_marshalling_tests_overrides_struct_*
+## gi_marshalling_tests_overrides_object_*
 
 
 TEST_EXTENSIONS = .test
