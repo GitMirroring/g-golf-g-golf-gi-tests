@@ -51,22 +51,35 @@
 ;;;
 
 (define-method (test-gerror (self <g-golf-gi-tests-gerror>))
-  (assert-exception (with-gerror g-error
-                      (gi_marshalling_tests_gerror_ g-error))))
+  (assert-exception (gi-marshalling-tests-gerror)))
 
+(define-method (test-gerror-array-in (self <g-golf-gi-tests-gerror>))
+  (assert-exception (gi-marshalling-tests-gerror-array-in '(0 1 2 3))))
 
-;;;
-;;; bindings
-;;;
+(define-method (test-gerror-out (self <g-golf-gi-tests-gerror>))
+  (receive (o-arg1 o-arg2)
+      (assert (gi-marshalling-tests-gerror-out))
+    (assert-equal o-arg1
+                  '(128 5 "gi-marshalling-tests-gerror-message"))
+    (assert-equal o-arg2 "we got an error, life is shit")))
 
-(define %libgimarshallingtests
-  (dynamic-link "libgimarshallingtests"))
+(define-method (test-gerror-out-uninitialized (self <g-golf-gi-tests-gerror>))
+  (receive (r-val o-arg1 o-arg2)
+      (assert (gi-marshalling-tests-gerror-out-uninitialized))
+    (assert-false r-val)
+    (assert-false o-arg1)
+    (assert-false o-arg2)))
 
-(define gi_marshalling_tests_gerror_
-  (pointer->procedure void
-                      (dynamic-func "gi_marshalling_tests_gerror"
-				    %libgimarshallingtests)
-                      (list '*)))
+(define-method (test-gerror-out-transfer-none (self <g-golf-gi-tests-gerror>))
+  (receive (o-arg1 o-arg2)
+      (assert (gi-marshalling-tests-gerror-out-transfer-none))
+    (assert-equal o-arg1
+                  '(128 5 "gi-marshalling-tests-gerror-message"))
+    (assert-equal o-arg2 "we got an error, life is shit")))
+
+(define-method (test-gerror-return (self <g-golf-gi-tests-gerror>))
+  (assert-equal (gi-marshalling-tests-gerror-return)
+                '(128 5 "gi-marshalling-tests-gerror-message")))
 
 
 (exit-with-summary (run-all-defined-test-cases))
